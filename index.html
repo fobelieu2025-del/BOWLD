@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOWL’D</title>
+  <meta name="description" content="BOWL’D is a fictional healthy café. Build your own salad, grain bowl, açaí bowl or smoothie and watch it appear as you choose.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="BOWL’D – home">
+      <img src="assets/logo.png" alt="" width="44" height="44">
+      <span>BOWL’D</span>
+    </a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#home" data-route="home">Home</a></li>
+        <li><a href="#menu" data-route="menu">Menu</a></li>
+        <li><a href="#build" data-route="build">Build Your Own</a></li>
+        <li><a class="bag-link" href="#checkout" data-route="checkout" aria-label="Checkout, 0 items">Checkout <span class="bag-count" id="bag-count">0</span></a></li>
+        <li><a href="#about" data-route="about">About</a></li>
+        <li><a href="#contact" data-route="contact">Contact</a></li>
+      </ul>
+    </nav>
+      </header>
+
+  <main id="main">
+
+    <!-- ============ HOME ============ -->
+    <section class="view home-view" id="view-home" aria-labelledby="home-title">
+      <div class="home-stage" id="home-stage">
+        <div class="home-center">
+          <img class="home-mark" src="assets/logo.png" alt="" width="140" height="140">
+          <h1 id="home-title" class="home-logo" tabindex="-1">BOWL’D</h1>
+          <div class="home-cards">
+            <a class="big-choice home-card" href="#menu" id="home-menu-card"><span class="preview" id="home-menu-art"></span><span class="big-title">Menu</span></a>
+            <a class="big-choice home-card" href="#build" id="home-build-card"><span class="preview" id="home-build-art"></span><span class="big-title">Build Your Own</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="home-strip">
+        <ul>
+          <li><a href="social/instagram.html" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram</a></li>
+          <li><a href="social/tiktok.html" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)">TikTok</a></li>
+          <li><a href="social/facebook.html" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook</a></li>
+          <li><a href="social/pinterest.html" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (opens in a new tab)">Pinterest</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p>© 2026 BOWL’D</p>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="view" id="view-menu" aria-labelledby="menu-title" hidden>
+      <div class="page-head">
+        <h1 id="menu-title" tabindex="-1">Menu</h1>
+      </div>
+
+      <!-- Step 1: three equal buttons -->
+      <div id="menu-step-cat">
+        <div class="choice-grid" id="menu-cats"></div>
+      </div>
+
+      <!-- Step 2: that category's items -->
+      <div id="menu-step-items" hidden>
+        <button class="back-btn" type="button" id="menu-back">← Back to menu</button>
+        <h2 class="step-title menu-cat-title" id="menu-cat-title" tabindex="-1"></h2>
+        <div class="menu-tools">
+          <div class="seg" id="menu-types" role="group" aria-label="Drink type" hidden></div>
+          <div class="filter-pop">
+            <button type="button" class="filter-btn" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+              <span aria-hidden="true">⚙</span> Dietary filters <span class="filter-count" id="filter-count" hidden>0</span>
+            </button>
+            <div class="filter-panel" id="filter-panel" role="group" aria-label="Dietary filters" hidden>
+              <div class="toggle-grid" id="menu-filters"></div>
+              <div class="filter-panel-foot">
+                <button type="button" class="filter-clear" id="menu-filter-clear">Clear all</button>
+                <button type="button" class="btn btn-primary btn-small" id="filter-done">Show items</button>
+              </div>
+            </div>
+          </div>
+          <div class="active-filters" id="active-filters" aria-live="polite"></div>
+        </div>
+        <p class="filter-note" id="menu-filter-note" role="status" aria-live="polite"></p>
+        <div class="card-grid" id="menu-grid" aria-label="Menu items"></div>
+      </div>
+    </section>
+
+    <!-- ============ BUILD ============ -->
+    <section class="view" id="view-build" aria-labelledby="build-title" hidden>
+      <div class="page-head">
+        <h1 id="build-title" tabindex="-1">Build Your Own</h1>
+      </div>
+
+      <ol class="stepper" aria-label="Steps">
+        <li data-step="category"><button type="button" class="step-btn"><span>1</span> Choose</button></li>
+        <li data-step="type"><button type="button" class="step-btn"><span>2</span> Pick</button></li>
+        <li data-step="build"><button type="button" class="step-btn"><span>3</span> Build</button></li>
+      </ol>
+
+      <!-- Step 1 -->
+      <div class="step" id="step-category">
+        <h2 class="step-title sr-only" tabindex="-1">Choose</h2>
+        <div class="choice-grid two" id="cat-grid"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="step-type" hidden>
+        <button class="back-btn" type="button" data-back="category">← Back</button>
+        <h2 class="step-title" id="type-title" tabindex="-1"></h2>
+        <div class="choice-grid" id="type-grid"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" id="step-build" hidden>
+        <div class="crumbs">
+          <button class="back-btn" type="button" data-back="type">← Change type</button>
+          <p class="crumb" id="crumb" tabindex="-1"></p>
+        </div>
+        <div class="builder">
+          <div class="choices" id="choices" aria-label="Choose your ingredients">
+            <h2 class="panel-title">Choose your ingredients</h2>
+            <div id="groups"></div>
+          </div>
+
+          <aside class="preview-panel" aria-label="Preview">
+            <h2 class="panel-title">Preview</h2>
+            <div class="preview big" id="build-preview" role="img" aria-label="Empty bowl"></div>
+            <p class="hint" id="build-hint">Pick a base to start.</p>
+            <p class="center"><button class="btn btn-ghost btn-small" type="button" id="surprise-btn">🎲 Surprise me</button></p>
+
+            <div class="progress" aria-label="Build progress">
+              <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Build progress" id="progress-bar"><span id="progress-fill"></span></div>
+              <ol class="progress-steps" id="progress-steps"></ol>
+            </div>
+
+            <div class="total-row">
+              <p class="total">Live total <strong id="live-total" aria-live="polite">€0.00</strong></p>
+              <div class="total-actions">
+                <button class="btn btn-ghost" type="button" id="reset-btn">Clear all</button>
+                <button class="btn btn-primary" type="button" id="add-btn">Add to bag</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUMMARY ============ -->
+    <section class="view" id="view-checkout" aria-labelledby="checkout-title" hidden>
+      <div class="page-head">
+        <h1 id="checkout-title" tabindex="-1">Checkout</h1>
+        <p class="lead">Review your order and check out.</p>
+      </div>
+      <div class="summary-layout">
+        <div id="bag-list" class="bag-list"></div>
+        <aside class="checkout" id="checkout" aria-label="Checkout">
+          <h2 class="panel-title">Checkout</h2>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="sum-subtotal">€0.00</dd></div>
+            <div><dt>Service</dt><dd>Free</dd></div>
+            <div class="grand"><dt>Total</dt><dd id="sum-total">€0.00</dd></div>
+          </dl>
+          <form id="checkout-form" novalidate>
+            <label for="co-name">Name for the order</label>
+            <input id="co-name" name="name" type="text" autocomplete="off" required placeholder="e.g. Alex">
+            <label for="co-time">Pick-up time</label>
+            <select id="co-time" name="time">
+              <option>As soon as possible</option><option>In 15 minutes</option><option>In 30 minutes</option><option>In 1 hour</option>
+            </select>
+            <label for="co-pay">Payment method (mockup)</label>
+            <select id="co-pay" name="pay">
+              <option>Card</option><option>Apple Pay</option><option>Pay at pick-up</option>
+            </select>
+            <p class="form-error" id="co-error" role="alert"></p>
+            <button class="btn btn-primary btn-wide" type="submit">Place order</button>
+          </form>
+        </aside>
+      </div>
+      <div class="confirmation" id="confirmation" hidden>
+        <h2 tabindex="-1" id="confirm-title">Thank you! 🌱</h2>
+        <p id="confirm-text"></p>
+        <a class="btn btn-primary" href="#build">Build another</a>
+      </div>
+    </section>
+<!-- ============ ABOUT ============ -->
+    <section class="view" id="view-about" aria-labelledby="about-title" hidden>
+      <div class="page-head">
+        <h1 id="about-title" tabindex="-1">About BOWL’D</h1>
+      </div>
+
+      <div class="about-hero">
+        <img class="about-photo" src="assets/cafe-exterior.webp" width="1224" height="919" alt="The BOWL’D café on a Madrid street corner: a sage-green shopfront with a cream awning, olive trees in terracotta pots and small bistro tables outside.">
+        <div class="about-text">
+          <section aria-labelledby="about-who">
+            <h2 id="about-who">Who we are</h2>
+            <p>We’re BOWL’D, a café built around the idea that eating well should be simple, exciting and personal. From colorful salads to fully customizable bowls, we bring together fresh ingredients, bold flavors and endless combinations. Whether you’re grabbing a quick lunch or discovering your new favorite bowl, there’s always something for you.</p>
+          </section>
+          <section aria-labelledby="about-want">
+            <h2 id="about-want">What we want</h2>
+            <p>Our mission is to make healthy eating something you look forward to, not something you feel you have to do. We believe everyone should have the freedom to eat what they love, their own way. By making nutritious food accessible, enjoyable and customizable, we want to bring a little more balance, creativity and color to your everyday life.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="about-cta">
+        <a class="btn btn-primary" href="#menu">See the menu</a>
+        <a class="btn btn-ghost" href="#contact">Visit us</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="view" id="view-contact" aria-labelledby="contact-title" hidden>
+      <div class="page-head">
+        <h1 id="contact-title" tabindex="-1">Contact</h1>
+        <p class="lead">Questions, allergies, catering or just saying hi? We’d love to hear from you.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="info-card">
+            <h2>Find us</h2>
+            <address>Calle de Ponzano 20<br>28003 Madrid, Spain</address>
+            <iframe class="map-frame" title="Map showing the BOWL’D café location (OpenStreetMap)"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7090%2C40.4375%2C-3.6890%2C40.4475&amp;layer=mapnik&amp;marker=40.4425%2C-3.6990"
+              loading="lazy"></iframe>
+            <p class="map-credit"><a href="https://www.openstreetmap.org/?mlat=40.4425&amp;mlon=-3.6990#map=16/40.4425/-3.6990" target="_blank" rel="noopener">View larger map on OpenStreetMap</a> · Map data © OpenStreetMap contributors</p>
+          </div>
+          <div class="info-card">
+            <h2>Opening hours</h2>
+            <dl class="hours-list">
+              <div><dt>Monday – Friday</dt><dd>8:00 – 20:00</dd></div>
+              <div><dt>Saturday – Sunday</dt><dd>9:00 – 18:00</dd></div>
+            </dl>
+          </div>
+          <div class="info-card">
+            <h2>Get in touch</h2>
+            <ul class="plain-list">
+              <li>Email: <a href="mailto:hello@bowld.example">hello@bowld.example</a></li>
+              <li>Phone: <a href="tel:+34000000000">+34 000 000 000</a></li>
+              <li>Instagram: @bowld.cafe</li>
+              <li>TikTok: @bowld.cafe</li>
+            </ul>
+          </div>
+        </div>
+        <form class="info-card contact-form" id="contact-form" novalidate>
+          <h2>Send us a message</h2>
+          <label for="ct-name">Name</label>
+          <input id="ct-name" type="text" autocomplete="off">
+          <label for="ct-email">Email</label>
+          <input id="ct-email" type="email" autocomplete="off">
+          <label for="ct-text">Message</label>
+          <textarea id="ct-text" rows="5"></textarea>
+          <p class="form-error" id="contact-msg" role="status"></p>
+          <button class="btn btn-primary btn-wide" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <section aria-labelledby="f-brand">
+        <h2 id="f-brand" class="footer-logo">BOWL’D</h2>
+        <img class="footer-mark" src="assets/logo.png" alt="" width="84" height="84">
+      </section>
+
+      <section aria-labelledby="f-visit">
+        <h2 id="f-visit">Visit us</h2>
+        <address>
+          Calle de Ponzano 20<br>
+          28003 Madrid, Spain
+        </address>
+        <p class="hours">Mon–Fri 8:00–20:00<br>Sat–Sun 9:00–18:00</p>
+      </section>
+
+      <section aria-labelledby="f-contact">
+        <h2 id="f-contact">Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@bowld.example">hello@bowld.example</a></li>
+          <li><a href="tel:+34000000000">+34 000 000 000</a></li>
+          <li><a href="#contact">Contact page</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="f-follow">
+        <h2 id="f-follow">Follow us</h2>
+        <ul class="socials">
+          <li><a href="social/instagram.html" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @bowld.cafe (opens in a new tab)">Instagram <span>@bowld.cafe</span></a></li>
+          <li><a href="social/tiktok.html" target="_blank" rel="noopener noreferrer" aria-label="TikTok: @bowld.cafe (opens in a new tab)">TikTok <span>@bowld.cafe</span></a></li>
+          <li><a href="social/facebook.html" target="_blank" rel="noopener noreferrer" aria-label="Facebook: BOWL’D Café (opens in a new tab)">Facebook <span>BOWL’D Café</span></a></li>
+          <li><a href="social/pinterest.html" target="_blank" rel="noopener noreferrer" aria-label="Pinterest: @bowldcafe (opens in a new tab)">Pinterest <span>@bowldcafe</span></a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="f-news" class="footer-news">
+        <h2 id="f-news">Join the BOWL’D list</h2>
+        <form id="news-form" novalidate>
+          <label for="news-email" class="sr-only">Email address</label>
+          <input id="news-email" type="email" placeholder="your@email.com" autocomplete="off">
+          <button class="btn btn-primary btn-small" type="submit">Sign up</button>
+        </form>
+        <p class="news-msg" id="news-msg" role="status"></p>
+      </section>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#build">Build Your Own</a><a href="#checkout">Checkout</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="copy">© 2026 BOWL’D. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
